@@ -1,6 +1,7 @@
 services:
   redpanda:
     image: docker.redpanda.com/redpandadata/redpanda:latest
+    init: true
     command:
       - redpanda
       - start
@@ -37,7 +38,7 @@ services:
       # 여기서는 기존 의도 유지
       test: ["CMD-SHELL", "rpk cluster health -X brokers=localhost:19092 || exit 1"]
       interval: 5s
-      timeout: 3s
+      timeout: 10s
       retries: 20
 
   console:
